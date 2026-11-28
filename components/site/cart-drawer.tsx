@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -57,6 +57,15 @@ export function CartDrawer() {
     Partial<Record<"fullName" | "phone" | "address", string>>
   >({});
   const [doneTotal, setDoneTotal] = useState(0);
+
+  // Drop saved lines for products that no longer exist, or ring packs that are no longer valid.
+  useEffect(() => {
+    if (products.length === 0) return;
+    for (const l of lines) {
+      const p = products.find((x) => x.slug === l.slug);
+      if (!p || (p.rings && !ringPackNames(l.option, p.rings))) remove(lineKey(l));
+    }
+  }, [products, lines, remove]);
 
   const subtotal = cartSubtotal(lines, products);
   const delivery = DELIVERY_FEE;
