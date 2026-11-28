@@ -39,7 +39,7 @@ export const orderSchema = z.object({
     .array(
       z.object({
         slug: z.string().min(1).max(80),
-        option: z.string().max(40).nullable(),
+        option: z.string().max(120).nullable(),
         qty: z.number().int().min(1).max(10),
       }),
     )

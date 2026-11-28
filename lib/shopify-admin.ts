@@ -1,8 +1,10 @@
+export type OrderLine = { variantId: string; quantity: number };
+
 type OrderInput = {
   fullName: string;
   phone: string;
   address: string;
-  lines: { variantId: string; quantity: number }[];
+  lines: OrderLine[];
   deliveryFee: number;
 };
 

@@ -1,7 +1,7 @@
-import { DELIVERY_FEE } from "@/lib/data";
+import { DELIVERY_FEE, isValidRingPack } from "@/lib/data";
 import { orderSchema } from "@/lib/schemas";
 import { getProducts } from "@/lib/shopify";
-import { createShopifyOrder } from "@/lib/shopify-admin";
+import { createShopifyOrder, type OrderLine } from "@/lib/shopify-admin";
 
 export async function POST(req: Request) {
   try {
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     // Prices always come from Shopify on the server, never from the browser.
     const products = await getProducts();
     let subtotal = 0;
-    const lines: { variantId: string; quantity: number }[] = [];
+    const lines: OrderLine[] = [];
     for (const item of items) {
       const product = products.find((p) => p.slug === item.slug);
       if (!product)
@@ -26,6 +26,17 @@ export async function POST(req: Request) {
           { status: 400 },
         );
       subtotal += product.price * item.qty;
+      if (product.rings) {
+        // A ring pack becomes one order line per ring, so Shopify shows each ring's photo.
+        if (!isValidRingPack(item.option, product.rings))
+          return Response.json(
+            { error: "Pick 4 different rings that are in stock" },
+            { status: 400 },
+          );
+        for (const id of item.option!.split(","))
+          lines.push({ variantId: `gid://shopify/ProductVariant/${id}`, quantity: item.qty });
+        continue;
+      }
       lines.push({ variantId: product.variantId, quantity: item.qty });
     }
 
