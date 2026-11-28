@@ -26,6 +26,7 @@ import { useOrder } from "@/hooks/use-order";
 import {
   DELIVERY_FEE,
   formatPrice,
+  ringPackNames,
 } from "@/lib/data";
 import { orderSchema } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
@@ -208,7 +209,7 @@ export function CartDrawer() {
                       </div>
                       {l.option && (
                         <p className="m-0 text-[13px] text-muted-foreground">
-                          {l.option}
+                          {ringPackNames(l.option, p.rings)?.join(", ") ?? l.option}
                         </p>
                       )}
                       <div className="mt-auto flex items-center justify-between gap-2">

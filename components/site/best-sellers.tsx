@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useProducts } from "@/hooks/use-products";
 import { Skeleton } from "@/components/ui/skeleton";
-import { discountPercent, formatPrice, productOptions, type Product } from "@/lib/data";
+import { discountPercent, formatPrice, isRingPack, productOptions, type Product } from "@/lib/data";
 import { useCart } from "@/stores/cart-store";
 import { useFavorites } from "@/stores/favorites-store";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,11 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
   const toggleFav = useFavorites((s) => s.toggle);
 
   const quickAdd = () => {
+    if (isRingPack(p)) {
+      toast("Pick your 4 rings first");
+      router.push(`/products/${p.slug}`);
+      return;
+    }
     const options = productOptions(p);
     // More than one choice (e.g. ring pack): send them to the page to pick.
     if (options && options.length > 1) {

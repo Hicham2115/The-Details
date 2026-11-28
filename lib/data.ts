@@ -24,13 +24,38 @@ export type Product = {
   /** First image is the main one; the second shows on hover. */
   /** Shopify variant used when ordering. */
   variantId: string;
+  /** Ring packs only: the rings to pick from. */
+  rings?: RingChoice[];
   images: string[];
   alt: string;
 };
 
 /** Choices the customer must make before ordering (belt size, ring pack). null = nothing to pick. */
 export const productOptions = (p: Product): string[] | null =>
-  p.sizes ?? (p.category === "Belts" ? ["Standard size"] : null);
+  isRingPack(p) ? null : (p.sizes ?? (p.category === "Belts" ? ["Standard size"] : null));
+
+/** Rings are sold as a pack: the customer picks RING_PACK_SIZE of the rings (Shopify variants) in `p.rings`. */
+export const RING_PACK_SIZE = 4;
+export const isRingPack = (p: Pick<Product, "rings">) => !!p.rings;
+
+export type RingChoice = { id: string; name: string; image: string; soldOut: boolean };
+
+/** Cart option text for a ring pack ("123,456,...") -> ["Crown", "Star", ...]. null if invalid. */
+export function ringPackNames(option: string | null, rings: RingChoice[] = []): string[] | null {
+  const picked = (option?.split(",") ?? []).map((id) => rings.find((r) => r.id === id));
+  if (picked.some((r) => !r)) return null;
+  return picked.map((r) => r!.name);
+}
+
+/** True when the option is exactly RING_PACK_SIZE different rings that are all in stock. */
+export function isValidRingPack(option: string | null, rings: RingChoice[] = []) {
+  const ids = option?.split(",") ?? [];
+  return (
+    ids.length === RING_PACK_SIZE &&
+    new Set(ids).size === RING_PACK_SIZE &&
+    ids.every((id) => rings.some((r) => r.id === id && !r.soldOut))
+  );
+}
 
 /** Flat delivery fee (DH) anywhere in Casablanca. */
 export const DELIVERY_FEE = 30;
