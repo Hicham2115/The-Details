@@ -110,9 +110,9 @@ export function Hero() {
 
         {/* Right copy */}
         <div className="relative z-3 flex flex-col items-end gap-3 self-start pt-[140px] pr-8 text-right tablet:order-2 tablet:items-start tablet:gap-2 tablet:px-[clamp(20px,4vw,40px)] tablet:pt-1 tablet:text-left">
-          <p className="m-0 font-serif text-[40px] leading-[1.05] font-normal tablet:text-[clamp(36px,5vw,56px)]">
+          <p className="m-0 font-serif text-[40px] leading-[1.05] font-normal tablet:text-[clamp(36px,5vw,56px)] phone:whitespace-nowrap phone:text-[clamp(24px,8vw,36px)]">
             Wear the
-            <br />
+            <br className="phone:hidden" />{" "}
             details.
           </p>
           <p className="m-0 max-w-[200px] text-[13px] leading-[18px] text-muted-foreground tablet:max-w-none tablet:whitespace-nowrap">

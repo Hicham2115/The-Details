@@ -79,7 +79,7 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
           )}
         />
         {p.soldOut && (
-          <span className="absolute inset-x-0 bottom-0 z-[1] bg-background/85 py-2 text-center text-xs font-semibold tracking-[0.08em] uppercase">
+          <span className="absolute inset-x-0 bottom-0 z-[1] bg-background/85 py-2 text-center text-xs phone:py-1.5 phone:text-[11px] font-semibold tracking-[0.08em] uppercase">
             Sold out
           </span>
         )}
@@ -109,7 +109,7 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
           <Heart className={cn("size-5", isFav && "fill-current")} strokeWidth={1.5} />
         </button>
       </div>
-      <div className="flex items-end justify-between gap-3 px-1 pb-1">
+      <div className="flex items-end justify-between gap-3 px-1 pb-1 phone:flex-col phone:items-stretch phone:gap-2">
         <div className="flex min-w-0 flex-col gap-1">
           <h3 className="m-0 text-[15px] leading-[22px] font-semibold transition-colors group-hover:text-accent phone:text-sm phone:leading-5">
             <Link href={`/products/${p.slug}`} className="after:absolute after:inset-0 after:z-0 after:content-['']">
@@ -138,7 +138,7 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
           aria-label={`Add ${p.name.split(" — ")[0]} to cart`}
           onClick={quickAdd}
           disabled={p.soldOut}
-          className="relative disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-foreground z-10 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-foreground text-background transition-all hover:scale-110 hover:bg-accent"
+          className="relative phone:w-full phone:hover:scale-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-foreground z-10 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-foreground text-background transition-all hover:scale-110 hover:bg-accent"
         >
           <Plus
             className="size-5 transition-transform group-hover:rotate-90"

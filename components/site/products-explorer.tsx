@@ -252,7 +252,7 @@ function Explorer({
               </>
             )}
           </p>
-          <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.08em] uppercase">
+          <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.08em] uppercase phone:w-full">
             <span className="text-faint">Sort</span>
             <CustomSelect
               variant="pill"
@@ -260,7 +260,7 @@ function Explorer({
               value={sort}
               onChange={setSort}
               options={sortOptions}
-              className="min-w-[200px]"
+              className="min-w-[200px] phone:min-w-0 phone:flex-1"
             />
           </div>
         </div>
