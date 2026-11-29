@@ -1,4 +1,4 @@
-import { RING_PACK_SIZE, type Product, type ProductCategory } from "@/lib/data";
+import { RING_PACK_OLD_PRICE, RING_PACK_SIZE, type Product, type ProductCategory } from "@/lib/data";
 
 const categoryOrder: ProductCategory[] = ["Belts", "Cases", "Rings"];
 const tagNames = ["New", "Sale", "Pre-order"] as const;
@@ -56,7 +56,9 @@ function toProduct(s: ShopifyProduct): Product | null {
     : undefined;
   const unit = isRings ? RING_PACK_SIZE : 1;
   const price = Math.round(Number(variant.price.amount) * unit);
-  const oldPrice = Math.round(Number(variant.compareAtPrice?.amount ?? variant.price.amount) * unit);
+  const oldPrice = isRings
+    ? RING_PACK_OLD_PRICE
+    : Math.round(Number(variant.compareAtPrice?.amount ?? variant.price.amount));
   // Description layout: first paragraph = image alt text, second paragraph = colour / material line.
   const [alt, detail] = [
     ...s.descriptionHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g),

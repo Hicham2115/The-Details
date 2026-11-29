@@ -65,7 +65,11 @@ export function ProductDetail({ p }: { p: Product }) {
     setSizeError(false);
   };
 
-  const count = p.images.length;
+  // Ring packs: the gallery shows the rings the customer can choose from (in stock only).
+  const gallery = p.rings ? p.rings.filter((r) => !r.soldOut).map((r) => r.image) : p.images;
+  const galleryAlt = (i: number) =>
+    p.rings ? p.rings.filter((r) => !r.soldOut)[i].name : i === 0 ? p.alt : `${p.name}, photo ${i + 1}`;
+  const count = gallery.length;
   const go = (i: number) => setIndex((i + count) % count);
 
   const addToCart = () => {
@@ -93,8 +97,8 @@ export function ProductDetail({ p }: { p: Product }) {
       {/* Gallery */}
       <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-4 tablet:grid-cols-1 tablet:gap-3">
         <ul className="m-0 flex list-none flex-col gap-3 p-0 tablet:order-2 tablet:flex-row tablet:overflow-x-auto tablet:pb-1">
-          {p.images.map((src, i) => (
-            <li key={src} className="shrink-0">
+          {gallery.map((src, i) => (
+            <li key={`${src}-${i}`} className="shrink-0">
               <button
                 type="button"
                 aria-label={`Show photo ${i + 1}`}
@@ -112,11 +116,11 @@ export function ProductDetail({ p }: { p: Product }) {
         </ul>
 
         <div className="group relative aspect-square overflow-hidden rounded-card border border-border bg-deep tablet:order-1">
-          {p.images.map((src, i) => (
+          {gallery.map((src, i) => (
             <Image
-              key={src}
+              key={`${src}-${i}`}
               src={src}
-              alt={i === 0 ? p.alt : `${p.name}, photo ${i + 1}`}
+              alt={galleryAlt(i)}
               fill
               priority={i === 0}
               sizes="(max-width: 900px) 100vw, 600px"

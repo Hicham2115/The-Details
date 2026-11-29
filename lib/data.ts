@@ -36,6 +36,8 @@ export const productOptions = (p: Product): string[] | null =>
 
 /** Rings are sold as a pack: the customer picks RING_PACK_SIZE of the rings (Shopify variants) in `p.rings`. */
 export const RING_PACK_SIZE = 4;
+/** Price (DH) shown crossed out on a ring pack, so a 70 DH pack reads as -30%. */
+export const RING_PACK_OLD_PRICE = 100;
 export const isRingPack = (p: Pick<Product, "rings">) => !!p.rings;
 
 export type RingChoice = { id: string; name: string; image: string; soldOut: boolean };
