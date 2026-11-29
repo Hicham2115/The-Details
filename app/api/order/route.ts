@@ -25,6 +25,11 @@ export async function POST(req: Request) {
           { error: "A product in your cart no longer exists" },
           { status: 400 },
         );
+      if (product.soldOut)
+        return Response.json(
+          { error: `${product.name} is sold out` },
+          { status: 400 },
+        );
       subtotal += product.price * item.qty;
       if (product.rings) {
         // A ring pack becomes one order line per ring, so Shopify shows each ring's photo.

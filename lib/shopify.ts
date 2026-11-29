@@ -76,6 +76,7 @@ function toProduct(s: ShopifyProduct): Product | null {
     tag: tagNames.find((t) => s.tags.includes(t)),
     sizes: isRings ? undefined : sizes,
     rings,
+    soldOut: rings ? rings.filter((r) => !r.soldOut).length < RING_PACK_SIZE : !variant.availableForSale,
     images: s.images.nodes.map((i) => i.url),
     alt: alt ?? s.title,
   };

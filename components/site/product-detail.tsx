@@ -73,6 +73,7 @@ export function ProductDetail({ p }: { p: Product }) {
   const go = (i: number) => setIndex((i + count) % count);
 
   const addToCart = () => {
+    if (p.soldOut) return;
     if (hasOption && !size) {
       setSizeError(true);
       toast.error(`Pick a ${label.toLowerCase()} first`);
@@ -131,7 +132,7 @@ export function ProductDetail({ p }: { p: Product }) {
             />
           ))}
 
-          {p.tag && (
+          {p.tag && !p.soldOut && (
             <span
               className={cn(
                 "absolute top-4 left-4 inline-flex items-center rounded-tag px-2 py-1 text-xs leading-4 font-semibold tracking-[0.08em] uppercase",
@@ -139,6 +140,12 @@ export function ProductDetail({ p }: { p: Product }) {
               )}
             >
               {p.tag}
+            </span>
+          )}
+
+          {p.soldOut && (
+            <span className="absolute top-4 left-4 inline-flex items-center rounded-tag bg-background/85 px-2 py-1 text-xs leading-4 font-semibold tracking-[0.08em] uppercase">
+              Sold out
             </span>
           )}
 
@@ -340,10 +347,11 @@ export function ProductDetail({ p }: { p: Product }) {
           <button
             type="button"
             onClick={addToCart}
-            className={cn(buttonVariants({ variant: "solid", size: "pill" }), "h-12 min-w-[180px] flex-1 cursor-pointer")}
+            disabled={p.soldOut}
+            className={cn(buttonVariants({ variant: "solid", size: "pill" }), "h-12 min-w-[180px] flex-1 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50")}
           >
             <ShoppingBag className="size-[18px]" strokeWidth={1.5} />
-            <span>Add to cart · {formatPrice(p.price * qty)}</span>
+            <span>{p.soldOut ? "Sold out" : `Add to cart · ${formatPrice(p.price * qty)}`}</span>
           </button>
 
           <button

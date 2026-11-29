@@ -24,6 +24,8 @@ export type Product = {
   /** First image is the main one; the second shows on hover. */
   /** Shopify variant used when ordering. */
   variantId: string;
+  /** True when Shopify says there is no stock left (for a ring pack: fewer than 4 rings left). */
+  soldOut: boolean;
   /** Ring packs only: the rings to pick from. */
   rings?: RingChoice[];
   images: string[];

@@ -27,6 +27,10 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
   const toggleFav = useFavorites((s) => s.toggle);
 
   const quickAdd = () => {
+    if (p.soldOut) {
+      toast("Sold out");
+      return;
+    }
     if (isRingPack(p)) {
       toast("Pick your 4 rings first");
       router.push(`/products/${p.slug}`);
@@ -53,6 +57,7 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
           sizes="(max-width: 900px) 50vw, 300px"
           className={cn(
             "object-cover transition-[scale,opacity] duration-700 ease-out will-change-transform",
+            p.soldOut && "opacity-50 grayscale",
             imageHover && "group-hover:scale-105",
             imageHover && p.images[1] && "group-hover:opacity-0",
           )}
@@ -73,7 +78,12 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
             imageHover && "group-hover:opacity-100",
           )}
         />
-        {p.tag && (
+        {p.soldOut && (
+          <span className="absolute inset-x-0 bottom-0 z-[1] bg-background/85 py-2 text-center text-xs font-semibold tracking-[0.08em] uppercase">
+            Sold out
+          </span>
+        )}
+        {p.tag && !p.soldOut && (
           <span
             className={cn(
               "absolute top-3 left-3 inline-flex items-center rounded-tag px-2 py-1 text-xs leading-4 font-semibold tracking-[0.08em] uppercase",
@@ -127,7 +137,8 @@ export function ProductCard({ p, imageHover = true }: { p: Product; imageHover?:
           type="button"
           aria-label={`Add ${p.name.split(" — ")[0]} to cart`}
           onClick={quickAdd}
-          className="relative z-10 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-foreground text-background transition-all hover:scale-110 hover:bg-accent"
+          disabled={p.soldOut}
+          className="relative disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-foreground z-10 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-foreground text-background transition-all hover:scale-110 hover:bg-accent"
         >
           <Plus
             className="size-5 transition-transform group-hover:rotate-90"
